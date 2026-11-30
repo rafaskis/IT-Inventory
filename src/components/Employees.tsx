@@ -312,7 +312,10 @@ export default function Employees({ role }: { role: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('Employees')}</h1>
+        <div className="flex items-center gap-2">
+          <Users size={24} className="shrink-0 text-blue-600" />
+          <h1 className="text-2xl font-bold text-gray-900">{t('Employees')}</h1>
+        </div>
         <p className="mt-1 text-sm text-gray-500">
           {t('Manage employees and their assigned inventory.')}
         </p>

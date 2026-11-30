@@ -367,7 +367,10 @@ const nextModels: Model[] = (data.models ?? []).map((model: ApiRow) => ({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('Catalogues')}</h1>
+        <div className="flex items-center gap-2">
+          <Tags size={24} className="shrink-0 text-violet-600" />
+          <h1 className="text-2xl font-bold text-gray-900">{t('Catalogues')}</h1>
+        </div>
         <p className="mt-1 text-sm text-gray-500">
           {t('Manage inventory item types, brands and models.')}
         </p>

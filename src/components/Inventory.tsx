@@ -15,6 +15,7 @@ import {
   Plus,
   Pencil,
   FileDown,
+  Package,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import InventoryLifecycle, { LifecycleTransitionDialog, type InventoryLifecycleSection, type InventoryLifecycleTarget } from './InventoryLifecycle';
@@ -1207,7 +1208,7 @@ function ActiveInventory() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t('Inventory')}</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900"><Package size={21} className="shrink-0 text-emerald-700" />{t('Main inventory')}</h1>
           <p className="mt-1 text-sm text-gray-500">
             {t('Browse and manage registered IT equipment.')}
           </p>

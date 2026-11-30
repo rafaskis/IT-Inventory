@@ -370,7 +370,10 @@ export default function AuditLogs({ role }: { role: string }) {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">{t('Audit History')}</h2>
+          <div className="flex items-center gap-2">
+            <FileText size={24} className="shrink-0 text-amber-600" />
+            <h2 className="text-2xl font-bold text-slate-900">{t('Audit History')}</h2>
+          </div>
           <p className="mt-1 text-sm text-slate-500">{t('Read-only record of changes made in the inventory system.')}</p>
         </div>
         <button onClick={() => void loadEvents()} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">
@@ -417,7 +420,7 @@ export default function AuditLogs({ role }: { role: string }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
           <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder={searchPlaceholder} className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+          <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder={searchPlaceholder} className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
         </div>
         <p className="text-sm text-slate-500">{t('{count} events · Page {page} of {totalPages}', { count: total.toLocaleString(language === 'el' ? 'el-CY' : 'en-GB'), page, totalPages })}</p>
       </div>

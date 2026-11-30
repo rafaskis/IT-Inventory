@@ -143,7 +143,7 @@ export default function EmployeeBatchImport() {
   const excludedCount = rows.filter((row) => row.excluded).length
 
   return (
-    <div className="space-y-4 rounded-lg border border-slate-200 p-4">
+    <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="font-semibold text-slate-800">{t('Employees')}</div>

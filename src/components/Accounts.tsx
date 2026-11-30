@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
+import { UserCog } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -185,9 +186,12 @@ async function handleResetPassword(event: React.FormEvent<HTMLFormElement>) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold text-slate-800">
-          {t('Account Management')}
-        </h2>
+        <div className="flex items-center gap-2">
+          <UserCog size={24} className="shrink-0 text-indigo-600" />
+          <h2 className="text-2xl font-bold text-slate-800">
+            {t('Account Management')}
+          </h2>
+        </div>
         <p className="mt-1 text-sm text-slate-500">
           {t('Create and manage application user accounts.')}
         </p>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FileSpreadsheet, Download, Upload, AlertTriangle, Trash2, RotateCcw, CheckCircle2 } from 'lucide-react'
+import { Download, Upload, AlertTriangle, Trash2, RotateCcw, CheckCircle2, FileSpreadsheet } from 'lucide-react'
 import { readLocationsWorkbook, type LocationImportRow } from '../lib/locationXlsx'
 import EmployeeBatchImport from './EmployeeBatchImport'
 import InventoryBatchImport from './InventoryBatchImport'
@@ -135,8 +135,8 @@ export default function BatchImportPage() {
 
 
   const locationImportSection = (
-    <>
-              <div className="flex flex-col gap-3 rounded-lg border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="font-semibold text-slate-800">{t('Locations')}</div>
                   <p className="mt-1 text-sm text-slate-500">{t('Excel columns: Location Name, Notes. Existing locations will never be overwritten.')}</p>
@@ -188,29 +188,20 @@ export default function BatchImportPage() {
                   </div>
                 </div>
               )}
-    </>
+    </section>
   )
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto w-full space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('Batch Import')}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t('Import data using prepared Excel templates. Inventory, employees and locations are available.')}</p>
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900"><FileSpreadsheet size={22} className="shrink-0 text-blue-600" />{t('Batch Import')}</h1>
+        <p className="mt-1 text-sm text-slate-500">{t('Batch Import is intended for initial population of the database and for newly bulk purchased items.')}</p>
       </div>
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4">
-          <div className="rounded-lg bg-emerald-50 p-2 text-emerald-700"><FileSpreadsheet size={19} /></div>
-          <div><h2 className="font-semibold text-slate-900">{t('Batch Import')}</h2><p className="text-xs text-slate-500">{t('Batch Import is intended for initial population of the database and for newly bulk purchased items.')}</p></div>
-        </div>
-            <div className="space-y-5 border-t border-slate-200 p-5">
-              <div className="rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-                {t('Batch Import is intended for initial population of the database and for newly bulk purchased items.')}
-              </div>
-              <InventoryBatchImport />
-              <EmployeeBatchImport />
-              {locationImportSection}
-            </div>
-      </section>
+      <div className="space-y-5">
+        <InventoryBatchImport />
+        <EmployeeBatchImport />
+        {locationImportSection}
+      </div>
     </div>
   )
 }

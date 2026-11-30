@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, User, Monitor, KeyRound, Languages, ChevronDown, Database } from 'lucide-react'
+import { Check, User, Monitor, KeyRound, Languages, ChevronDown, Database, Settings as SettingsIcon } from 'lucide-react'
 import { useLanguage, type Language } from '../i18n/LanguageProvider'
 import { supabase } from '../lib/supabase'
 
@@ -225,9 +225,12 @@ export default function SettingsPage({ username, role, userId, preferredPage }: 
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="w-full space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t('Settings')}</h1>
+        <div className="flex items-center gap-2">
+          <SettingsIcon size={24} className="shrink-0 text-violet-600" />
+          <h1 className="text-2xl font-bold text-slate-900">{t('Settings')}</h1>
+        </div>
         <p className="mt-1 text-sm text-slate-500">
           {t('Manage your account and personal application preferences.')}
         </p>

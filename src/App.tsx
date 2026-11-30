@@ -17,7 +17,6 @@ import ukFlag from './assets/uk.png'
 import greekFlag from './assets/gr.png'
 import {
   LayoutDashboard,
-  Monitor,
   Users,
   UserCog,
   MapPin,
@@ -41,7 +40,7 @@ import {
 
 const navigation = [
   { name: 'Dashboard', icon: LayoutDashboard },
-  { name: 'Inventory', icon: Monitor },
+  { name: 'Inventory', icon: Boxes },
   { name: 'Employees', icon: Users },
   { name: 'Locations', icon: MapPin },
   { name: 'Catalogues', icon: Tags },

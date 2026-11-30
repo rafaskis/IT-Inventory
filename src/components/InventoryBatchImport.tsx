@@ -176,7 +176,7 @@ export default function InventoryBatchImport() {
   const statusClass = (status: FieldStatus) => status === 'existing' ? 'text-blue-700' : status === 'new' ? 'text-green-700' : 'text-red-700'
 
   return (
-    <div className="space-y-4 rounded-lg border border-slate-200 p-4">
+    <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div><div className="font-semibold text-slate-800">{t('Inventory')}</div><p className="mt-1 text-sm text-slate-500">{t('Excel columns: Item Type, Brand, Model, S/N, MAC Address, EOASIS, Invoice, Purchase Date, Warranty Date, Store, Location.')}</p></div>
         <a href={`${import.meta.env.BASE_URL}inventory-import-template.xlsx`} download className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Download size={16} /> {t('Download Excel template')}</a>

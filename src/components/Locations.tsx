@@ -332,7 +332,10 @@ export default function Locations() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('Locations')}</h1>
+        <div className="flex items-center gap-2">
+          <MapPin size={24} className="shrink-0 text-rose-600" />
+          <h1 className="text-2xl font-bold text-gray-900">{t('Locations')}</h1>
+        </div>
         <p className="mt-1 text-sm text-gray-500">
           {t('Manage inventory locations and see their assigned equipment and employees.')}
         </p>
